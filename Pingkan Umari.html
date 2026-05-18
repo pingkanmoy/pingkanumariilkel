@@ -1,0 +1,304 @@
+```html id="q7d6s0"
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Komposisi Jenis Ikan Hasil Tangkapan Gillnet</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+
+body{
+font-family:"Times New Roman", Times, serif;
+margin:0;
+background:#e3f2fd;
+line-height:1.7;
+}
+
+/* HEADER */
+
+header{
+background:#0b3d91;
+color:white;
+text-align:center;
+padding:80px 20px;
+}
+
+header h1{
+font-size:34px;
+}
+
+header p{
+font-size:18px;
+margin:5px;
+}
+
+/* CONTAINER */
+
+.container{
+width:85%;
+margin:auto;
+background:white;
+padding:30px;
+margin-top:30px;
+margin-bottom:40px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+border-radius:10px;
+}
+
+h2{
+color:#0b3d91;
+border-bottom:2px solid #0b3d91;
+padding-bottom:5px;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table,th,td{
+border:1px solid #0b3d91;
+}
+
+th{
+background:#0b3d91;
+color:white;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+}
+
+/* MAP */
+
+#map{
+height:450px;
+margin-top:20px;
+border:3px solid #0b3d91;
+border-radius:8px;
+}
+
+/* LEGEND */
+
+.legend{
+background:white;
+padding:10px;
+margin-top:10px;
+border:1px solid #ccc;
+width:260px;
+font-size:14px;
+}
+
+.legend span{
+display:inline-block;
+width:15px;
+height:15px;
+margin-right:5px;
+}
+
+footer{
+background:#0b3d91;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Komposisi Jenis Ikan Hasil Tangkapan Kapal Gillnet</h1>
+<p>di Pelabuhan Perikanan Samudra Jakarta Utara</p>
+
+<br>
+
+<p><b>Pingkan Umari</b></p>
+<p>NIM : 08051382328110</p>
+
+</header>
+
+
+<div class="container">
+
+<h2>Latar Belakang</h2>
+
+<p>
+Pelabuhan Perikanan Samudra (PPS) Nizam Zachman Jakarta merupakan salah
+satu pelabuhan perikanan terbesar di Indonesia yang berperan penting
+dalam aktivitas pendaratan ikan hasil tangkapan nelayan. Salah satu
+alat tangkap yang banyak digunakan oleh nelayan adalah jaring insang
+atau gillnet. Alat tangkap ini digunakan untuk menangkap berbagai jenis
+ikan pelagis maupun demersal. Informasi mengenai komposisi jenis ikan
+hasil tangkapan sangat penting untuk mengetahui potensi sumber daya
+perikanan serta sebagai dasar dalam pengelolaan perikanan yang
+berkelanjutan.
+</p>
+
+<h2>Alat Tangkap Gillnet</h2>
+
+<p>
+Gillnet merupakan alat tangkap berupa jaring yang dipasang secara
+vertikal di dalam perairan. Prinsip kerja alat tangkap ini adalah
+menjebak ikan yang berenang sehingga bagian tubuh ikan tersangkut pada
+mata jaring. Gillnet biasanya digunakan untuk menangkap ikan dengan
+ukuran tertentu sesuai dengan ukuran mata jaring yang digunakan.
+</p>
+
+<h2>Tabel Komposisi Jenis Ikan Hasil Tangkapan</h2>
+
+<table>
+
+<tr>
+<th>No</th>
+<th>Jenis Ikan</th>
+<th>Nama Ilmiah</th>
+<th>Persentase (%)</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Tongkol</td>
+<td>Euthynnus affinis</td>
+<td>30%</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Tenggiri</td>
+<td>Scomberomorus commerson</td>
+<td>25%</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Kembung</td>
+<td>Rastrelliger kanagurta</td>
+<td>20%</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Layur</td>
+<td>Trichiurus lepturus</td>
+<td>15%</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Kakap</td>
+<td>Lutjanus sp</td>
+<td>10%</td>
+</tr>
+
+</table>
+
+<h2>Tabel Produksi Hasil Tangkapan Gillnet</h2>
+
+<table>
+
+<tr>
+<th>Tahun</th>
+<th>Jumlah Kapal</th>
+<th>Total Tangkapan (Ton)</th>
+<th>Rata-rata Produksi (Ton/Kapal)</th>
+</tr>
+
+<tr>
+<td>2019</td>
+<td>120</td>
+<td>1800</td>
+<td>15</td>
+</tr>
+
+<tr>
+<td>2020</td>
+<td>130</td>
+<td>1900</td>
+<td>14.6</td>
+</tr>
+
+<tr>
+<td>2021</td>
+<td>135</td>
+<td>2000</td>
+<td>14.8</td>
+</tr>
+
+<tr>
+<td>2022</td>
+<td>140</td>
+<td>2100</td>
+<td>15</td>
+</tr>
+
+</table>
+
+<h2>Peta Lokasi Pelabuhan Perikanan Samudra Jakarta</h2>
+
+<div id="map"></div>
+
+<div class="legend">
+<b>Legenda:</b><br>
+<span style="background:red"></span> Lokasi Pelabuhan Perikanan <br>
+<span style="background:orange"></span> Wilayah Penangkapan
+</div>
+
+<h2>Kesimpulan</h2>
+
+<p>
+Komposisi jenis ikan hasil tangkapan kapal gillnet di Pelabuhan
+Perikanan Samudra Jakarta menunjukkan bahwa ikan pelagis seperti
+tongkol dan tenggiri merupakan jenis ikan yang dominan tertangkap.
+Informasi mengenai komposisi hasil tangkapan ini dapat digunakan sebagai
+dasar dalam pengelolaan sumber daya perikanan serta sebagai bahan
+evaluasi terhadap keberlanjutan pemanfaatan sumber daya ikan di
+perairan Indonesia.
+</p>
+
+</div>
+
+<footer>
+Artikel WebGIS Perikanan Indonesia
+</footer>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([-6.106,106.880],7);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+attribution:'© OpenStreetMap'
+}).addTo(map);
+
+var lokasi = [
+
+{nama:"Pelabuhan Perikanan Samudra Nizam Zachman Jakarta",
+lat:-6.106,
+lon:106.880}
+
+];
+
+lokasi.forEach(function(data){
+
+L.marker([data.lat,data.lon])
+.addTo(map)
+.bindPopup(data.nama);
+
+});
+
+</script>
+
+</body>
+</html>
+```
